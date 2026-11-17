@@ -11,7 +11,7 @@ async function sendEmail(env, post, meta) {
     method: "POST", headers: { "Authorization": "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: env.FORUM_FROM || "QuantumAI Forum <onboarding@resend.dev>",
-      to: [env.FORUM_TO || "cardano.quantumai@gmail.com"],
+      to: [env.FORUM_TO || "support@quantumai.computer"],
       reply_to: post.email || undefined,
       subject: `[QAI Vault ${post.category}] ${post.title}`.slice(0, 180),
       html: postEmailHtml(post, meta),
