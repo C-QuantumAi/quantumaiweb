@@ -23,6 +23,13 @@
     "#arena-beta .ab-card p{color:rgba(180,210,255,.65);font-size:.88rem;line-height:1.55;margin:0}",
     "#arena-beta .ab-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0 1.2rem}",
     "#arena-beta .ab-tag{font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:6px;background:rgba(255,255,255,.06);color:rgba(180,210,255,.65)}",
+    "#arena-beta .ab-age{display:flex;align-items:center;gap:1rem;margin:0 0 1.2rem;padding:.7rem 1rem .7rem .7rem;border-radius:16px;background:#07080e;border:.5px solid rgba(255,198,84,.28)}",
+    "#arena-beta .ab-age img{flex:0 0 auto;width:124px;height:auto;display:block}",
+    "#arena-beta .ab-age b{display:block;font-size:.98rem;line-height:1.3;color:#FFD682;margin-bottom:.3rem}",
+    "#arena-beta .ab-age span{display:block;font-size:.84rem;line-height:1.45;color:rgba(214,228,255,.82)}",
+    "@media(max-width:480px){#arena-beta .ab-age{flex-direction:column;text-align:center;gap:.6rem;padding:1rem}#arena-beta .ab-age img{width:176px}}",
+    "#arena-beta .ab-chip17{display:inline-flex;align-items:center;gap:.45rem;padding-left:.4rem;color:#FFD682;border-color:rgba(255,198,84,.35)}",
+    "#arena-beta .ab-chip17 img{width:32px;height:28px;display:block;margin:-6px 0}",
     "#arena-beta .ab-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:48px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0072FF,#00C6FF);box-shadow:0 6px 20px rgba(0,114,255,.3);transition:transform .2s,box-shadow .2s}",
     "#arena-beta .ab-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,114,255,.42)}",
     "#arena-beta .ab-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}",
@@ -59,7 +66,7 @@
       '<div class="ab-badge"><i></i>Public beta · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
       '<p class="ab-sub">Our 2D fighting game. Fourteen fighters, eight HD painted stages and a four-player Brawl Room. Free to play, works offline, plays best with a controller.</p>' +
-      '<div class="ab-chips"><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">14 fighters</span><span class="ab-chip">8 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
+      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">14 fighters</span><span class="ab-chip">8 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
       '<div class="ab-shot"><img src="/arena/hero.jpg" alt="QuantumAI Arena title screen: the game logo over a neon-lit rainy street" loading="lazy"></div>' +
       '<p class="ab-cap">The title screen of the current beta.</p>' +
     '</div>' +
@@ -67,6 +74,7 @@
       '<div class="ab-card"><h3>Download the beta</h3>' +
         '<p>Builds come straight from our GitHub releases page, so this button always points at the newest beta.</p>' +
         '<div class="ab-tags"><span class="ab-tag">Latest beta</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1.8 GB</span></div>' +
+        '<div class="ab-age"><img src="/arena/badge-17.webp" alt="17+ Mature badge" width="480" height="451"><div><b>Recommended for ages 17 and up</b><span>Violence, blood, demonic and occult themes, suggestive themes.</span></div></div>' +
         '<a class="ab-btn" href="' + REL + '" target="_blank" rel="noopener">⬇&nbsp; Download for Windows</a>' +
         '<div class="ab-row"><a class="ab-ghost" href="' + ISS + '" target="_blank" rel="noopener">Report a bug</a><a class="ab-ghost" href="' + REL + '" target="_blank" rel="noopener">Release notes</a></div>' +
         '<div class="ab-note"><b>Windows may say “Windows protected your PC.”</b> The beta isn\'t code-signed yet. Click <b>More info → Run anyway</b>. macOS and Linux builds will follow.</div>' +
