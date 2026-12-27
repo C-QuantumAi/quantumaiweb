@@ -3,7 +3,20 @@
 (function () {
   var REL = "https://github.com/C-QuantumAi/quantumai-arena/releases";
   var ISS = "https://github.com/C-QuantumAi/quantumai-arena/issues";
-  var STAGES = [["vault", "Gates of Gehenna"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"], ["mempool", "Mempool Station"], ["genesis", "Genesis Eruption"], ["third-heights", "The Temple"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"]];
+  // What the public download holds today. When the next release is out, set this to null:
+  // the "Next beta" tags and the sentence about today's download go away by themselves.
+  var OUT = { tag: "v0.1.3-beta", fighters: 14, stages: 9 };
+  // [image, name, 1 = not in the public download yet]
+  var FIGHTERS = [["yosef", "Yosef ben Ephraim"], ["lior", "Lior ben Iftah"], ["cain", "Cain", 1], ["lilith", "Lilith", 1], ["michael", "Archangel Michael", 1], ["gabriel", "Archangel Gabriel", 1], ["raphael", "Archangel Raphael", 1], ["uriel", "Archangel Uriel", 1], ["metatron", "Metatron", 1], ["israel", "Israel"], ["stuntz", "Super Stuntz"], ["rossella", "Rossella"], ["angel", "Angel of Death"], ["satan", "The Satan"], ["sitra", "The Sitra Achra"], ["theodore", "General Theodore"], ["nephilim", "Nephilim"], ["axis", "AXIS"], ["bulwark", "Bulwark"], ["cipher", "Cipher"], ["volt", "Volt"]];
+  var STAGES = [["cain", "The Land of Cain", 1], ["lilith", "Lilith's Lair", 1], ["redsea", "Splitting The Red Sea", 1], ["ayinsoph", "Ayin Soph", 1], ["jericho", "The Walls of Jericho", 1], ["sodom", "Sodom & Gomorrah", 1], ["coliseum", "Roman Coliseum", 1], ["egypt", "Sands of Egypt", 1], ["babylon", "Tower of Babylon", 1], ["sinai", "Mount Sinai", 1], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
+  var NEWS = [
+    ["Rebuilt fighters", "Nine of the earlier fighters have been redrawn from scratch, with about 60 poses each, the same as the seven new ones."],
+    ["Power-ups", "Fight as the blue QuantumAI Edition or the gold Divine Edition, with an aura that burns the whole match. The plain look stays."],
+    ["Living stages", "Seas move, lava falls and storms roll in. A heavy hit throws up dust, or water at the Red Sea."],
+    ["Story Tower and Boss Rush", "A 16-chapter story, a five-bout run against the powers of darkness, and an Arcade ending for every fighter."],
+    ["Online matches", "Host a match or join a friend, one on one or as a team. The host may need to open a port on the router."],
+    ["Music and training", "Music on every menu and every stage. Training shows hitboxes and has five combo trials to clear."]
+  ];
   var css = [
     "#arena-beta{margin:0 0 3.5rem;color:var(--white,#F5F9FF)}",
     "#arena-beta .ab-hero{text-align:center;padding:2.5rem 0 1.5rem;border-top:.5px solid rgba(255,255,255,.08);background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(123,47,255,.16),transparent 70%)}",
@@ -50,6 +63,13 @@
     "#arena-beta .ab-st{flex:0 0 clamp(220px,30%,320px);scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#05070d;border:.5px solid rgba(255,255,255,.08);margin:0}",
     "#arena-beta .ab-st img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}",
     "#arena-beta .ab-st figcaption{padding:.6rem .75rem;font-size:.85rem;font-weight:600}",
+    "#arena-beta .ab-st{position:relative}",
+    "#arena-beta .ab-ft{flex-basis:clamp(148px,17.5%,190px)}",
+    "#arena-beta .ab-ft img{aspect-ratio:6/7}",
+    "#arena-beta .ab-new{position:absolute;top:.5rem;left:.5rem;font-size:.7rem;font-weight:700;line-height:1;padding:.32rem .5rem;border-radius:6px;color:#1b1204;background:#FFC654}",
+    "#arena-beta .ab-nb1{font-weight:700;color:#FFD682}",
+    "#arena-beta .ab-strip + .ab-sh{margin-top:1.75rem}",
+    "#arena-beta .ab-news{margin-top:0}",
     "#arena-beta .ab-safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:1.5rem}",
     "#arena-beta .ab-safe h3{font-size:1rem}",
     "#arena-beta .ab-warn{border-color:rgba(255,69,58,.3);background:rgba(255,69,58,.05)}",
@@ -58,26 +78,35 @@
   var st = document.createElement("style");
   st.textContent = css;
   document.head.appendChild(st);
-  var strip = STAGES.map(function (s) {
-    return '<figure class="ab-st"><img src="/arena/s-' + s[0] + '.jpg" alt="' + s[1] + ' stage" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
-  }).join("");
+  function esc(s) { return s.replace(/&/g, "&amp;"); }
+  function figs(list, cls, pre, ext, word) {
+    return list.map(function (s) {
+      return '<figure class="ab-st' + cls + '"><img src="/arena/' + pre + s[0] + ext + '" alt="' + esc(s[1]) + word + '" loading="lazy">' +
+        (OUT && s[2] ? '<span class="ab-new">Next beta</span>' : '') + '<figcaption>' + esc(s[1]) + '</figcaption></figure>';
+    }).join("");
+  }
+  function strip(title, what, inner) {
+    return '<div class="ab-sh"><h3>' + title + '</h3><div class="ab-nb"><button type="button" data-ab-step="-1" aria-label="Previous ' + what + '">‹</button><button type="button" data-ab-step="1" aria-label="Next ' + what + '">›</button></div></div>' +
+      '<div class="ab-strip" tabindex="0" role="group" aria-label="' + title + '">' + inner + '</div>';
+  }
+  var news = NEWS.map(function (n) { return '<div class="ab-card"><h3>' + n[0] + '</h3><p>' + n[1] + '</p></div>'; }).join("");
   window.__ARENA_BETA_HTML =
     '<div class="ab-hero">' +
       '<div class="ab-badge"><i></i>Public beta · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
-      '<p class="ab-sub">Our 2D fighting game. Fourteen fighters, eight HD painted stages and a four-player Brawl Room. Free to play, works offline, plays best with a controller.</p>' +
-      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">14 fighters</span><span class="ab-chip">8 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
+      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 21 fighters and 19 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Twenty-one fighters, nineteen HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
+      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">21 fighters</span><span class="ab-chip">19 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
       '<div class="ab-shot"><img src="/arena/hero.jpg" alt="QuantumAI Arena title screen: the game logo over a neon-lit rainy street" loading="lazy"></div>' +
       '<p class="ab-cap">The title screen of the current beta.</p>' +
     '</div>' +
     '<div class="ab-grid">' +
       '<div class="ab-card"><h3>Download the beta</h3>' +
-        '<p>Builds come straight from our GitHub releases page, so this button always points at the newest beta.</p>' +
-        '<div class="ab-tags"><span class="ab-tag">Latest beta</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1.8 GB</span></div>' +
+        '<p>Builds come straight from our GitHub releases page, so this button always points at the newest beta.' + (OUT ? ' Today that is ' + OUT.tag + ', with ' + OUT.fighters + ' fighters and ' + OUT.stages + ' stages. Everything marked <b class="ab-nb1">Next beta</b> arrives with the next one.' : '') + '</p>' +
+        '<div class="ab-tags"><span class="ab-tag">Latest beta</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1 GB</span></div>' +
         '<div class="ab-age"><img src="/arena/badge-17.webp" alt="17+ Mature badge" width="480" height="451"><div><b>Recommended for ages 17 and up</b><span>Violence, blood, demonic and occult themes, suggestive themes.</span></div></div>' +
         '<a class="ab-btn" href="' + REL + '" target="_blank" rel="noopener">⬇&nbsp; Download for Windows</a>' +
         '<div class="ab-row"><a class="ab-ghost" href="' + ISS + '" target="_blank" rel="noopener">Report a bug</a><a class="ab-ghost" href="' + REL + '" target="_blank" rel="noopener">Release notes</a></div>' +
-        '<div class="ab-note"><b>Windows may say “Windows protected your PC.”</b> The beta isn\'t code-signed yet. Click <b>More info → Run anyway</b>. macOS and Linux builds will follow.</div>' +
+        '<div class="ab-note"><b>Windows may say “Windows protected your PC.”</b> The beta isn\'t code-signed yet. Click <b>More info → Run anyway</b>. macOS and Linux downloads are on the same page.</div>' +
       '</div>' +
       '<div class="ab-card"><h3>System requirements</h3>' +
         '<table><thead><tr><th></th><th>Minimum</th><th>Recommended</th></tr></thead><tbody>' +
@@ -90,15 +119,17 @@
         '<p class="ab-small">Recommended specs are for the 4-player Brawl Room. 1-on-1 fights run on the minimum.</p>' +
       '</div>' +
     '</div>' +
-    '<div class="ab-sh"><h3>Eight painted stages</h3><div class="ab-nb"><button type="button" data-ab-step="-1" aria-label="Previous stages">‹</button><button type="button" data-ab-step="1" aria-label="Next stages">›</button></div></div>' +
-    '<div class="ab-strip" tabindex="0">' + strip + '</div>' +
+    strip("21 fighters", "fighters", figs(FIGHTERS, " ab-ft", "f-", ".webp", "")) +
+    strip("19 painted stages", "stages", figs(STAGES, "", "s-", ".jpg", " stage")) +
+    '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in this beta') + '</h3></div>' +
+    '<div class="ab-safe ab-news">' + news + '</div>' +
     '<div class="ab-safe">' +
       '<div class="ab-card ab-warn"><h3>Official downloads only</h3><p>The game is free. It never asks for your seed phrase, private keys or a payment to download or play. The only official link is the button on this page.</p></div>' +
       '<div class="ab-card"><h3>It\'s a beta</h3><p>Expect rough edges, and saves or settings may reset between beta versions. Tell us what breaks through Report a bug.</p></div>' +
-      '<div class="ab-card"><h3>Wallet is optional</h3><p>Every fighter and stage is playable without a wallet. Linking one only unlocks holder skins tied to $QAI.</p></div>' +
+      '<div class="ab-card"><h3>Wallet is optional</h3><p>Every fighter and stage is playable without a wallet. Linking one only unlocks cosmetic looks.</p></div>' +
     '</div>';
   function step(btn, d) {
-    var s = btn.closest("#arena-beta").querySelector(".ab-strip");
+    var s = btn.classList.contains("ab-strip") ? btn : btn.closest(".ab-sh").nextElementSibling;
     var c = s && s.querySelector(".ab-st");
     if (s) s.scrollBy({ left: d * (c ? c.offsetWidth + 14 : 300), behavior: "smooth" });
   }
