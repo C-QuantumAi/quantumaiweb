@@ -7,13 +7,13 @@
   // the "Next beta" tags and the sentence about today's download go away by themselves.
   var OUT = { tag: "v0.1.3-beta", fighters: 14, stages: 9 };
   // [image, name, 1 = not in the public download yet]
-  var FIGHTERS = [["yosef", "Yosef ben Ephraim"], ["lior", "Lior ben Iftah"], ["cain", "Cain", 1], ["lilith", "Lilith", 1], ["michael", "Archangel Michael", 1], ["gabriel", "Archangel Gabriel", 1], ["raphael", "Archangel Raphael", 1], ["uriel", "Archangel Uriel", 1], ["metatron", "Metatron", 1], ["israel", "Israel"], ["stuntz", "Super Stuntz"], ["rossella", "Rossella"], ["angel", "Angel of Death"], ["satan", "The Satan"], ["sitra", "The Sitra Achra"], ["theodore", "General Theodore"], ["nephilim", "Nephilim"], ["axis", "AXIS"], ["bulwark", "Bulwark"], ["cipher", "Cipher"], ["volt", "Volt"]];
-  var STAGES = [["cain", "The Land of Cain", 1], ["lilith", "Lilith's Lair", 1], ["redsea", "Splitting The Red Sea", 1], ["ayinsoph", "Ayin Soph", 1], ["jericho", "The Walls of Jericho", 1], ["sodom", "Sodom & Gomorrah", 1], ["coliseum", "Roman Coliseum", 1], ["egypt", "Sands of Egypt", 1], ["babylon", "Tower of Babylon", 1], ["sinai", "Mount Sinai", 1], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
+  var FIGHTERS = [["yosef", "Yosef ben Ephraim"], ["lior", "Lior ben Iftah"], ["david", "King David", 1], ["goliath", "Goliath The Philistine", 1], ["moses", "Moses", 1], ["ramses", "Pharaoh Ramses", 1], ["noah", "Noah", 1], ["nimrod", "King Nimrod", 1], ["titus", "General Titus", 1], ["cain", "Cain", 1], ["lilith", "Lilith", 1], ["michael", "Archangel Michael", 1], ["gabriel", "Archangel Gabriel", 1], ["raphael", "Archangel Raphael", 1], ["uriel", "Archangel Uriel", 1], ["metatron", "Metatron", 1], ["israel", "Israel"], ["stuntz", "Super Stuntz"], ["rossella", "Rossella"], ["angel", "Angel of Death"], ["satan", "The Satan"], ["sitra", "The Sitra Achra"], ["theodore", "General Theodore"], ["nephilim", "Nephilim"], ["axis", "AXIS"], ["bulwark", "Bulwark"], ["cipher", "Cipher"], ["volt", "Volt"]];
+  var STAGES = [["ark", "Noah's Ark", 1], ["cain", "The Land of Cain", 1], ["lilith", "Lilith's Lair", 1], ["redsea", "Splitting The Red Sea", 1], ["ayinsoph", "Ayin Soph", 1], ["jericho", "The Walls of Jericho", 1], ["sodom", "Sodom & Gomorrah", 1], ["coliseum", "Roman Coliseum", 1], ["egypt", "Sands of Egypt", 1], ["babylon", "Tower of Babylon", 1], ["sinai", "Mount Sinai", 1], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
   var NEWS = [
-    ["Rebuilt fighters", "Eleven of the earlier fighters have been redrawn from scratch, with about 60 poses each, the same as the seven new ones."],
+    ["Rebuilt fighters", "Every fighter is now drawn frame by frame, with about 60 poses each: the fourteen you know, redrawn from scratch, and fourteen new ones."],
     ["Power-ups", "Fight as the blue QuantumAI Edition or the gold Divine Edition, with an aura that burns the whole match. The plain look stays."],
     ["Living stages", "Seas move, lava falls and storms roll in. A heavy hit throws up dust, or water at the Red Sea."],
-    ["Story Tower and Boss Rush", "A 16-chapter story, a five-bout run against the powers of darkness, and an Arcade ending for every fighter."],
+    ["Story Tower and Boss Rush", "A 22-chapter story, a five-bout run against the powers of darkness, and an Arcade ending for every fighter."],
     ["Online matches", "Host a match or join a friend, one on one or as a team. The host may need to open a port on the router."],
     ["Music and training", "Music on every menu and every stage. Training shows hitboxes and has five combo trials to clear."]
   ];
@@ -94,8 +94,8 @@
     '<div class="ab-hero">' +
       '<div class="ab-badge"><i></i>Public beta · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
-      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 21 fighters and 19 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Twenty-one fighters, nineteen HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
-      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">21 fighters</span><span class="ab-chip">19 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
+      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 28 fighters and 20 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Twenty-eight fighters, twenty HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
+      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">28 fighters</span><span class="ab-chip">20 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
       '<div class="ab-shot"><img src="/arena/hero.jpg" alt="QuantumAI Arena title screen: the game logo over a neon-lit rainy street" loading="lazy"></div>' +
       '<p class="ab-cap">The title screen of the current beta.</p>' +
     '</div>' +
@@ -119,8 +119,8 @@
         '<p class="ab-small">Recommended specs are for the 4-player Brawl Room. 1-on-1 fights run on the minimum.</p>' +
       '</div>' +
     '</div>' +
-    strip("21 fighters", "fighters", figs(FIGHTERS, " ab-ft", "f-", ".webp", "")) +
-    strip("19 painted stages", "stages", figs(STAGES, "", "s-", ".jpg", " stage")) +
+    strip("28 fighters", "fighters", figs(FIGHTERS, " ab-ft", "f-", ".webp", "")) +
+    strip("20 painted stages", "stages", figs(STAGES, "", "s-", ".jpg", " stage")) +
     '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in this beta') + '</h3></div>' +
     '<div class="ab-safe ab-news">' + news + '</div>' +
     '<div class="ab-safe">' +
