@@ -6,16 +6,76 @@
   // What the public download holds today. When the next release is out, set this to null:
   // the "Next beta" tags and the sentence about today's download go away by themselves.
   var OUT = null;
-  // [image, name, 1 = not in the public download yet]
-  var FIGHTERS = [["yosef", "Yosef ben Ephraim"], ["lior", "Lior ben Iftah"], ["makeda", "Queen Makeda", 1], ["armilus", "Armilus", 1], ["samael", "Samael The Fallen Angel", 1], ["shemyaza", "Shemyaza The Fallen Angel", 1], ["kokabiel", "Kokabiel", 1], ["azazel", "Azazel The Fallen Angel", 1], ["david", "King David", 1], ["goliath", "Goliath The Philistine", 1], ["moses", "Moses", 1], ["ramses", "Pharaoh Ramses", 1], ["noah", "Noah", 1], ["nimrod", "King Nimrod", 1], ["titus", "General Titus", 1], ["cain", "Cain", 1], ["lilith", "Lilith", 1], ["michael", "Archangel Michael", 1], ["gabriel", "Archangel Gabriel", 1], ["raphael", "Archangel Raphael", 1], ["uriel", "Archangel Uriel", 1], ["metatron", "Metatron", 1], ["israel", "Israel"], ["stuntz", "Super Stuntz"], ["rossella", "Rossella"], ["angel", "Angel of Death"], ["satan", "The Satan"], ["sitra", "The Sitra Achra"], ["theodore", "General Theodore"], ["nephilim", "Nephilim"], ["axis", "AXIS"], ["bulwark", "Bulwark"], ["cipher", "Cipher"], ["volt", "Volt"]];
+  // The public release. On a new one, change this and the ?v= of this file in index.html,
+  // so browsers fetch the new page instead of the copy they kept.
+  var NOW = { tag: "v0.1.4-beta", date: "January 1, 2027" };
+  // [image, name, 1 = new in this beta, home stage, one of the fighter's win lines]
+  var FIGHTERS = [
+    ["yosef", "Yosef ben Ephraim", 0, "rooftop", "My father's sword does not miss twice."],
+    ["lior", "Lior ben Iftah", 0, "third-heights", "I was sent. You were warned."],
+    ["makeda", "Queen Makeda", 1, "sheba", "Mind the lion. He has opinions."],
+    ["armilus", "Armilus", 1, "endtimes", "Bring me the crown. Then bring me the next one."],
+    ["samael", "Samael The Fallen Angel", 1, "throne", "Nothing personal. I accuse everyone."],
+    ["shemyaza", "Shemyaza The Fallen Angel", 1, "frozen", "Pull on the chain again. I enjoy the company."],
+    ["kokabiel", "Kokabiel", 1, "apocalypse", "Look up. That one is for you."],
+    ["azazel", "Azazel The Fallen Angel", 1, "sands", "Send me another goat."],
+    ["david", "King David", 1, "third-heights", "The sword was never the point."],
+    ["goliath", "Goliath The Philistine", 1, "jericho", "Forty days I asked for a man. They sent you."],
+    ["moses", "Moses", 1, "redsea", "The sea moved. You will too."],
+    ["ramses", "Pharaoh Ramses", 1, "egypt", "The river rises when I say so."],
+    ["noah", "Noah", 1, "ark", "Two by two. You came alone."],
+    ["nimrod", "King Nimrod", 1, "babylon", "Run. It is more interesting when they run."],
+    ["titus", "General Titus", 1, "coliseum", "Rome does not retreat. It surrounds."],
+    ["cain", "Cain", 1, "cain", "Am I your keeper?"],
+    ["lilith", "Lilith", 1, "lilith", "I left the garden on my own two feet."],
+    ["michael", "Archangel Michael", 1, "heaven", "Who is like God? Not you."],
+    ["gabriel", "Archangel Gabriel", 1, "sinai", "The trumpet sounds once. Listen."],
+    ["raphael", "Archangel Raphael", 1, "eden", "This will sting. Then it will mend."],
+    ["uriel", "Archangel Uriel", 1, "genesis", "Ash and light. Choose."],
+    ["metatron", "Metatron", 1, "ayinsoph", "Every line meets. Every angle closes."],
+    ["israel", "Israel", 0, "rooftop", "Get up. I'll wait."],
+    ["stuntz", "Super Stuntz", 0, "mempool", "No doubles. No retakes."],
+    ["rossella", "Rossella", 0, "genesis", "The ruins taught me better."],
+    ["angel", "Angel of Death", 0, "sodom", "Your time was never yours."],
+    ["satan", "The Satan", 0, "vault", "Do come back. There is always room."],
+    ["sitra", "The Sitra Achra", 0, "sodom", "Every light casts me."],
+    ["theodore", "General Theodore", 0, "desert", "Enhanced? No. Prepared."],
+    ["nephilim", "Nephilim", 0, "ledger", "My footprints are lakes now. You fell in one."],
+    ["axis", "AXIS", 0, "vault", "Approval denied."],
+    ["bulwark", "Bulwark", 0, "ledger", "You knocked. I answered."],
+    ["cipher", "Cipher", 0, "genesis", "You never had the key."],
+    ["volt", "Volt", 0, "mempool", "Fast hands, no fees."]
+  ];
+  // [image, name, 1 = new in this beta]
   var STAGES = [["sheba", "Land of Sheba", 1], ["endtimes", "End of Times", 1], ["throne", "Samael's Throne", 1], ["apocalypse", "Apocalypse Now", 1], ["frozen", "Frozen in Time", 1], ["sands", "Sands of Time", 1], ["ark", "Noah's Ark", 1], ["cain", "The Land of Cain", 1], ["lilith", "Lilith's Lair", 1], ["redsea", "Splitting The Red Sea", 1], ["ayinsoph", "Ayin Soph", 1], ["jericho", "The Walls of Jericho", 1], ["sodom", "Sodom & Gomorrah", 1], ["coliseum", "Roman Coliseum", 1], ["egypt", "Sands of Egypt", 1], ["babylon", "Tower of Babylon", 1], ["sinai", "Mount Sinai", 1], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
+  // [image, caption]: pictures taken in the running game
+  var SHOTS = [
+    ["moses", "Moses brings lightning down on Pharaoh Ramses at the Red Sea"],
+    ["editions", "Gold Divine Edition against blue QuantumAI Edition"],
+    ["kokabiel", "Kokabiel throws a star at Archangel Uriel on Apocalypse Now"],
+    ["makeda", "Queen Makeda sends her black lion after General Titus"],
+    ["samael", "Samael's serpent hunts along the floor of his throne room"],
+    ["goliath", "King David stands up to Goliath at the Walls of Jericho"],
+    ["sodom", "The Angel of Death and The Sitra Achra at Sodom & Gomorrah"],
+    ["shemyaza", "Shemyaza strikes Nephilim in the city Frozen in Time"],
+    ["archangels", "Michael and Uriel: bars and names now stay in front of the wings"],
+    ["select", "All 34 fighters on the select screen"],
+    ["brawl", "The Brawl Room, for up to four players"],
+    ["winline", "Every winner has their own last word"]
+  ];
   var NEWS = [
-    ["Rebuilt fighters", "Every fighter is now drawn frame by frame, with about 60 poses each: the fourteen you know, redrawn from scratch, and twenty new ones."],
+    ["Twenty new fighters", "Michael, Gabriel, Raphael, Uriel and Metatron. Moses, King David, Goliath, Noah, Cain and Lilith. Pharaoh Ramses, General Titus, King Nimrod, Queen Makeda and Armilus. And four fallen angels."],
+    ["Seventeen new stages", "From Mount Sinai and the Red Sea to Samael's Throne and the burning streets of Apocalypse Now."],
+    ["Living stages", "Seas move, lava falls, snow drifts and storms roll in. A heavy hit throws up dust, or water at the Red Sea."],
+    ["Every fighter redrawn", "All 34 are drawn frame by frame, with about 60 poses each, richer colors and clean outlines."],
     ["Power-ups", "Fight as the blue QuantumAI Edition or the gold Divine Edition, with an aura that burns the whole match. The plain look stays."],
-    ["Living stages", "Seas move, lava falls and storms roll in. A heavy hit throws up dust, or water at the Red Sea."],
+    ["New moves", "General Theodore lobs a frag grenade, Nephilim throws a Rune Wave, Bulwark sends a Power Surge along the ground and Volt fires a Flash Crash."],
+    ["Home stages", "Every fighter has a home stage. It is written under their picture on this page."],
+    ["A last word for everyone", "170 win lines, five for each fighter, and no two fighters share one."],
+    ["Clearer fights", "Health bars, names and faces stay in front of the fighters, so wings and swords never cover them."],
     ["Story Tower and Boss Rush", "A 29-chapter story, a five-bout run against the powers of darkness, and an Arcade ending for every fighter."],
     ["Online matches", "Host a match or join a friend, one on one or as a team. The host may need to open a port on the router."],
-    ["Music and training", "Music on every menu and every stage. Training shows hitboxes and has five combo trials to clear."]
+    ["Music and training", "Music on every menu and every stage, and an announcer. Training shows hitboxes and has five combo trials to clear."]
   ];
   var css = [
     "#arena-beta{margin:0 0 3.5rem;color:var(--white,#F5F9FF)}",
@@ -67,6 +127,10 @@
     "#arena-beta .ab-ft{flex-basis:clamp(148px,17.5%,190px)}",
     "#arena-beta .ab-ft img{aspect-ratio:6/7}",
     "#arena-beta .ab-new{position:absolute;top:.5rem;left:.5rem;font-size:.7rem;font-weight:700;line-height:1;padding:.32rem .5rem;border-radius:6px;color:#1b1204;background:#FFC654}",
+    "#arena-beta .ab-gs{flex-basis:clamp(270px,47%,540px)}",
+    "#arena-beta .ab-gs figcaption{font-weight:500;color:rgba(225,236,255,.88)}",
+    "#arena-beta .ab-home{display:block;margin-top:.2rem;font-size:.74rem;font-weight:500;line-height:1.35;color:rgba(180,210,255,.65)}",
+    "#arena-beta .ab-st q{display:block;margin-top:.45rem;font-size:.78rem;font-weight:400;font-style:italic;line-height:1.4;color:#FFD682}",
     "#arena-beta .ab-nb1{font-weight:700;color:#FFD682}",
     "#arena-beta .ab-strip + .ab-sh{margin-top:1.75rem}",
     "#arena-beta .ab-news{margin-top:0}",
@@ -79,12 +143,20 @@
   st.textContent = css;
   document.head.appendChild(st);
   function esc(s) { return s.replace(/&/g, "&amp;"); }
-  function figs(list, cls, pre, ext, word) {
-    return list.map(function (s) {
-      return '<figure class="ab-st' + cls + '"><img src="/arena/' + pre + s[0] + ext + '" alt="' + esc(s[1]) + word + '" loading="lazy">' +
-        (OUT && s[2] ? '<span class="ab-new">Next beta</span>' : '') + '<figcaption>' + esc(s[1]) + '</figcaption></figure>';
-    }).join("");
+  function stageName(id) { for (var i = 0; i < STAGES.length; i++) if (STAGES[i][0] === id) return STAGES[i][1]; return ""; }
+  function homeOf(id) { return FIGHTERS.filter(function (f) { return f[3] === id; }).map(function (f) { return f[1]; }); }
+  function fig(cls, src, alt, isNew, cap) {
+    return '<figure class="ab-st' + cls + '"><img src="/arena/' + src + '" alt="' + esc(alt) + '" loading="lazy">' +
+      (isNew ? '<span class="ab-new">' + (OUT ? 'Next beta' : 'New') + '</span>' : '') + '<figcaption>' + cap + '</figcaption></figure>';
   }
+  var fighters = FIGHTERS.map(function (f) {
+    return fig(" ab-ft", "f-" + f[0] + ".webp", f[1], f[2], esc(f[1]) + '<span class="ab-home">Home: ' + esc(stageName(f[3])) + '</span><q>' + esc(f[4]) + '</q>');
+  }).join("");
+  var stages = STAGES.map(function (s) {
+    var h = homeOf(s[0]);
+    return fig("", "s-" + s[0] + ".jpg", s[1] + " stage", s[2], esc(s[1]) + (h.length ? '<span class="ab-home">Home of ' + esc(h.join(h.length > 2 ? ", " : " and ")) + '</span>' : ''));
+  }).join("");
+  var shots = SHOTS.map(function (s) { return fig(" ab-gs", "g-" + s[0] + ".webp", s[1], 0, esc(s[1])); }).join("");
   function strip(title, what, inner) {
     return '<div class="ab-sh"><h3>' + title + '</h3><div class="ab-nb"><button type="button" data-ab-step="-1" aria-label="Previous ' + what + '">‹</button><button type="button" data-ab-step="1" aria-label="Next ' + what + '">›</button></div></div>' +
       '<div class="ab-strip" tabindex="0" role="group" aria-label="' + title + '">' + inner + '</div>';
@@ -92,7 +164,7 @@
   var news = NEWS.map(function (n) { return '<div class="ab-card"><h3>' + n[0] + '</h3><p>' + n[1] + '</p></div>'; }).join("");
   window.__ARENA_BETA_HTML =
     '<div class="ab-hero">' +
-      '<div class="ab-badge"><i></i>Public beta · Free</div>' +
+      '<div class="ab-badge"><i></i>' + (OUT ? 'Public beta' : NOW.tag + ' is out') + ' · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
       '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 34 fighters and 26 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Thirty-four fighters, twenty-six HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
       '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">34 fighters</span><span class="ab-chip">26 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
@@ -102,7 +174,7 @@
     '<div class="ab-grid">' +
       '<div class="ab-card"><h3>Download the beta</h3>' +
         '<p>Builds come straight from our GitHub releases page, so this button always points at the newest beta.' + (OUT ? ' Today that is ' + OUT.tag + ', with ' + OUT.fighters + ' fighters and ' + OUT.stages + ' stages. Everything marked <b class="ab-nb1">Next beta</b> arrives with the next one.' : '') + '</p>' +
-        '<div class="ab-tags"><span class="ab-tag">Latest beta</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1 GB</span></div>' +
+        '<div class="ab-tags"><span class="ab-tag">' + (OUT ? 'Latest beta' : NOW.tag + ' · ' + NOW.date) + '</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1.1 GB</span></div>' +
         '<div class="ab-age"><img src="/arena/badge-17.webp" alt="17+ Mature badge" width="480" height="451"><div><b>Recommended for ages 17 and up</b><span>Violence, blood, demonic and occult themes, suggestive themes.</span></div></div>' +
         '<a class="ab-btn" href="' + REL + '" target="_blank" rel="noopener">⬇&nbsp; Download for Windows</a>' +
         '<div class="ab-row"><a class="ab-ghost" href="' + ISS + '" target="_blank" rel="noopener">Report a bug</a><a class="ab-ghost" href="' + REL + '" target="_blank" rel="noopener">Release notes</a></div>' +
@@ -119,9 +191,10 @@
         '<p class="ab-small">Recommended specs are for the 4-player Brawl Room. 1-on-1 fights run on the minimum.</p>' +
       '</div>' +
     '</div>' +
-    strip("34 fighters", "fighters", figs(FIGHTERS, " ab-ft", "f-", ".webp", "")) +
-    strip("26 painted stages", "stages", figs(STAGES, "", "s-", ".jpg", " stage")) +
-    '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in this beta') + '</h3></div>' +
+    strip("See it in action", "pictures", shots) +
+    strip("34 fighters", "fighters", fighters) +
+    strip("26 painted stages", "stages", stages) +
+    '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in ' + NOW.tag) + '</h3></div>' +
     '<div class="ab-safe ab-news">' + news + '</div>' +
     '<div class="ab-safe">' +
       '<div class="ab-card ab-warn"><h3>Official downloads only</h3><p>The game is free. It never asks for your seed phrase, private keys or a payment to download or play. The only official link is the button on this page.</p></div>' +
