@@ -8,31 +8,42 @@
   var OUT = null;
   // The public release. On a new one, change this and the ?v= of this file in index.html,
   // so browsers fetch the new page instead of the copy they kept.
-  var NOW = { tag: "v0.1.4-beta", date: "January 1, 2027" };
+  var NOW = { tag: "v0.1.5-beta", date: "January 1, 2027" };
   // [image, name, 1 = new in this beta, home stage, one of the fighter's win lines]
   var FIGHTERS = [
+    ["solomon", "King Solomon", 1, "palace", "Two women, one baby, one sword. You were an easier case."],
+    ["ashmedai", "Ashmedai", 1, "palace", "Solomon is out begging. I am the one in his chair."],
+    ["shaul", "King Shaul", 1, "shaul", "I went out looking for donkeys. I came back with a kingdom."],
+    ["maccabee", "Yehuda Maccabee", 1, "revolt", "They brought elephants. I brought my brothers."],
+    ["antiochus", "King Antiochus IV Epiphanes", 1, "revolt", "I abolished your holidays. You may thank me for the free time."],
+    ["samson", "Samson", 1, "den", "Everybody asks about the hair. Nobody asks about the hands."],
+    ["lot", "Lot", 1, "sodom", "I told you not to look back. Nobody ever listens to that part."],
+    ["agag", "King Agag", 1, "agag", "One more night was all I ever asked for."],
+    ["jeroboam", "King Jeroboam", 1, "bethel", "Why walk to Jerusalem? I built something closer."],
+    ["cush", "King of Cush", 1, "cush", "Egypt built them bigger. We built them sharper."],
+    ["achish", "King Achish", 1, "gath", "Am I short of madmen, that you came too?"],
     ["yosef", "Yosef ben Ephraim", 0, "rooftop", "My father's sword does not miss twice."],
     ["lior", "Lior ben Iftah", 0, "third-heights", "I was sent. You were warned."],
-    ["makeda", "Queen Makeda", 1, "sheba", "Mind the lion. He has opinions."],
-    ["armilus", "Armilus", 1, "endtimes", "Bring me the crown. Then bring me the next one."],
-    ["samael", "Samael The Fallen Angel", 1, "throne", "Nothing personal. I accuse everyone."],
-    ["shemyaza", "Shemyaza The Fallen Angel", 1, "frozen", "Pull on the chain again. I enjoy the company."],
-    ["kokabiel", "Kokabiel", 1, "apocalypse", "Look up. That one is for you."],
-    ["azazel", "Azazel The Fallen Angel", 1, "sands", "Send me another goat."],
-    ["david", "King David", 1, "third-heights", "The sword was never the point."],
-    ["goliath", "Goliath The Philistine", 1, "jericho", "Forty days I asked for a man. They sent you."],
-    ["moses", "Moses", 1, "redsea", "The sea moved. You will too."],
-    ["ramses", "Pharaoh Ramses", 1, "egypt", "The river rises when I say so."],
-    ["noah", "Noah", 1, "ark", "Two by two. You came alone."],
-    ["nimrod", "King Nimrod", 1, "babylon", "Run. It is more interesting when they run."],
-    ["titus", "General Titus", 1, "coliseum", "Rome does not retreat. It surrounds."],
-    ["cain", "Cain", 1, "cain", "Am I your keeper?"],
-    ["lilith", "Lilith", 1, "lilith", "I left the garden on my own two feet."],
-    ["michael", "Archangel Michael", 1, "heaven", "Who is like God? Not you."],
-    ["gabriel", "Archangel Gabriel", 1, "sinai", "The trumpet sounds once. Listen."],
-    ["raphael", "Archangel Raphael", 1, "eden", "This will sting. Then it will mend."],
-    ["uriel", "Archangel Uriel", 1, "genesis", "Ash and light. Choose."],
-    ["metatron", "Metatron", 1, "ayinsoph", "Every line meets. Every angle closes."],
+    ["makeda", "Queen Makeda", 0, "sheba", "Mind the lion. He has opinions."],
+    ["armilus", "Armilus", 0, "endtimes", "Bring me the crown. Then bring me the next one."],
+    ["samael", "Samael The Fallen Angel", 0, "throne", "Nothing personal. I accuse everyone."],
+    ["shemyaza", "Shemyaza The Fallen Angel", 0, "frozen", "Pull on the chain again. I enjoy the company."],
+    ["kokabiel", "Kokabiel", 0, "apocalypse", "Look up. That one is for you."],
+    ["azazel", "Azazel The Fallen Angel", 0, "sands", "Send me another goat."],
+    ["david", "King David", 0, "third-heights", "The sword was never the point."],
+    ["goliath", "Goliath The Philistine", 0, "jericho", "Forty days I asked for a man. They sent you."],
+    ["moses", "Moses", 0, "redsea", "The sea moved. You will too."],
+    ["ramses", "Pharaoh Ramses", 0, "egypt", "The river rises when I say so."],
+    ["noah", "Noah", 0, "ark", "Two by two. You came alone."],
+    ["nimrod", "King Nimrod", 0, "babylon", "Run. It is more interesting when they run."],
+    ["titus", "General Titus", 0, "coliseum", "Rome does not retreat. It surrounds."],
+    ["cain", "Cain", 0, "cain", "Am I your keeper?"],
+    ["lilith", "Lilith", 0, "lilith", "I left the garden on my own two feet."],
+    ["michael", "Archangel Michael", 0, "heaven", "Who is like God? Not you."],
+    ["gabriel", "Archangel Gabriel", 0, "sinai", "The trumpet sounds once. Listen."],
+    ["raphael", "Archangel Raphael", 0, "eden", "This will sting. Then it will mend."],
+    ["uriel", "Archangel Uriel", 0, "genesis", "Ash and light. Choose."],
+    ["metatron", "Metatron", 0, "ayinsoph", "Every line meets. Every angle closes."],
     ["israel", "Israel", 0, "rooftop", "Get up. I'll wait."],
     ["stuntz", "Super Stuntz", 0, "mempool", "No doubles. No retakes."],
     ["rossella", "Rossella", 0, "genesis", "The ruins taught me better."],
@@ -47,9 +58,13 @@
     ["volt", "Volt", 0, "mempool", "Fast hands, no fees."]
   ];
   // [image, name, 1 = new in this beta]
-  var STAGES = [["sheba", "Land of Sheba", 1], ["endtimes", "End of Times", 1], ["throne", "Samael's Throne", 1], ["apocalypse", "Apocalypse Now", 1], ["frozen", "Frozen in Time", 1], ["sands", "Sands of Time", 1], ["ark", "Noah's Ark", 1], ["cain", "The Land of Cain", 1], ["lilith", "Lilith's Lair", 1], ["redsea", "Splitting The Red Sea", 1], ["ayinsoph", "Ayin Soph", 1], ["jericho", "The Walls of Jericho", 1], ["sodom", "Sodom & Gomorrah", 1], ["coliseum", "Roman Coliseum", 1], ["egypt", "Sands of Egypt", 1], ["babylon", "Tower of Babylon", 1], ["sinai", "Mount Sinai", 1], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
+  var STAGES = [["palace", "King Solomon's Palace", 1], ["shaul", "King Shaul's Throne", 1], ["revolt", "Maccabean Revolt", 1], ["agag", "Agag's Defeat", 1], ["den", "Samson's Den", 1], ["bethel", "The Temple and The Calf", 1], ["cush", "Land of Cush", 1], ["gath", "Land of Gath", 1], ["sheba", "Land of Sheba"], ["endtimes", "End of Times"], ["throne", "Samael's Throne"], ["apocalypse", "Apocalypse Now"], ["frozen", "Frozen in Time"], ["sands", "Sands of Time"], ["ark", "Noah's Ark"], ["cain", "The Land of Cain"], ["lilith", "Lilith's Lair"], ["redsea", "Splitting The Red Sea"], ["ayinsoph", "Ayin Soph"], ["jericho", "The Walls of Jericho"], ["sodom", "Sodom & Gomorrah"], ["coliseum", "Roman Coliseum"], ["egypt", "Sands of Egypt"], ["babylon", "Tower of Babylon"], ["sinai", "Mount Sinai"], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
   // [image, caption]: pictures taken in the running game
   var SHOTS = [
+    ["final", "The last battle, three against three: Yosef, King David and Moses in Ayin Soph"],
+    ["lot", "Lot lets a stone of salt fly at the Angel of Death, Sodom burning behind them"],
+    ["story", "Every chapter of the story names the place it is written"],
+    ["lead", "Before the last battle you choose whom you lead"],
     ["moses", "Moses brings lightning down on Pharaoh Ramses at the Red Sea"],
     ["editions", "Gold Divine Edition against blue QuantumAI Edition"],
     ["kokabiel", "Kokabiel throws a star at Archangel Uriel on Apocalypse Now"],
@@ -59,23 +74,20 @@
     ["sodom", "The Angel of Death and The Sitra Achra at Sodom & Gomorrah"],
     ["shemyaza", "Shemyaza strikes Nephilim in the city Frozen in Time"],
     ["archangels", "Michael and Uriel: bars and names now stay in front of the wings"],
-    ["select", "All 34 fighters on the select screen"],
+    ["select", "All 45 fighters on the select screen"],
     ["brawl", "The Brawl Room, for up to four players"],
     ["winline", "Every winner has their own last word"]
   ];
   var NEWS = [
-    ["Twenty new fighters", "Michael, Gabriel, Raphael, Uriel and Metatron. Moses, King David, Goliath, Noah, Cain and Lilith. Pharaoh Ramses, General Titus, King Nimrod, Queen Makeda and Armilus. And four fallen angels."],
-    ["Seventeen new stages", "From Mount Sinai and the Red Sea to Samael's Throne and the burning streets of Apocalypse Now."],
-    ["Living stages", "Seas move, lava falls, snow drifts and storms roll in. A heavy hit throws up dust, or water at the Red Sea."],
-    ["Every fighter redrawn", "All 34 are drawn frame by frame, with about 60 poses each, richer colors and clean outlines."],
-    ["Power-ups", "Fight as the blue QuantumAI Edition or the gold Divine Edition, with an aura that burns the whole match. The plain look stays."],
-    ["New moves", "General Theodore lobs a frag grenade, Nephilim throws a Rune Wave, Bulwark sends a Power Surge along the ground and Volt fires a Flash Crash."],
-    ["Home stages", "Every fighter has a home stage. It is written under their picture on this page."],
-    ["A last word for everyone", "170 win lines, five for each fighter, and no two fighters share one."],
-    ["Clearer fights", "Health bars, names and faces stay in front of the fighters, so wings and swords never cover them."],
-    ["Story Tower and Boss Rush", "A 29-chapter story, a five-bout run against the powers of darkness, and an Arcade ending for every fighter."],
-    ["Online matches", "Host a match or join a friend, one on one or as a team. The host may need to open a port on the router."],
-    ["Music and training", "Music on every menu and every stage, and an announcer. Training shows hitboxes and has five combo trials to clear."]
+    ["A new look", "Every menu and selection screen is redrawn: metal hexagons on the title screen, name plates for both players, glowing cards in the Brawl Room, an icon for every setting, and the right keys and buttons at the foot of each screen."],
+    ["A new story", "A city in the far future asks its machine one question too many, and the Sitra Achra answers. 35 chapters run from the Garden of Eden to the End of Times. The Torah chapters follow the Torah, the Tanakh, the Talmud and the Zohar, and every card names its source."],
+    ["Three against three", "The last battle is in Ayin Soph: Yosef, King David and Moses against Samael, the Sitra Achra and the Angel of Death, all six on the screen at once. You choose whom you lead."],
+    ["Eleven new fighters", "King Solomon and Ashmedai, King Shaul and King Agag, Yehuda Maccabee and King Antiochus, Samson, King Jeroboam, the King of Cush, King Achish of Gath, and Lot."],
+    ["Eight new stages", "From Solomon's throne with its twelve lions to the hills of the Maccabean Revolt, with war elephants on the road."],
+    ["It sees your controls", "The first start shows a picture of your keyboard and controllers and what every key does, then offers a short tutorial. You can skip it."],
+    ["Two players, no setup", "Everybody gets a controller or a part of the keyboard by itself, and the game says who has what. It works on a laptop without a number pad too, and on French and German keyboards. Tab swaps."],
+    ["Cleaner hits", "New hit flashes and energy balls for every fighter. The square flashes are gone."],
+    ["A last word for everyone", "225 win lines, five for each fighter, and no two fighters share one."]
   ];
   var css = [
     "#arena-beta{margin:0 0 3.5rem;color:var(--white,#F5F9FF)}",
@@ -166,8 +178,8 @@
     '<div class="ab-hero">' +
       '<div class="ab-badge"><i></i>' + (OUT ? 'Public beta' : NOW.tag + ' is out') + ' · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
-      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 34 fighters and 26 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Thirty-four fighters, twenty-six HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
-      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">34 fighters</span><span class="ab-chip">26 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
+      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 45 fighters and 34 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Forty-five fighters, thirty-four HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
+      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">45 fighters</span><span class="ab-chip">34 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
       '<div class="ab-shot"><img src="/arena/hero.jpg" alt="QuantumAI Arena title screen: the game logo over a neon-lit rainy street" loading="lazy"></div>' +
       '<p class="ab-cap">The title screen of the current beta.</p>' +
     '</div>' +
@@ -192,8 +204,8 @@
       '</div>' +
     '</div>' +
     strip("See it in action", "pictures", shots) +
-    strip("34 fighters", "fighters", fighters) +
-    strip("26 painted stages", "stages", stages) +
+    strip("45 fighters", "fighters", fighters) +
+    strip("34 painted stages", "stages", stages) +
     '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in ' + NOW.tag) + '</h3></div>' +
     '<div class="ab-safe ab-news">' + news + '</div>' +
     '<div class="ab-safe">' +
