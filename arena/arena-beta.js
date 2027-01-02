@@ -5,7 +5,7 @@
   var ISS = "https://github.com/C-QuantumAi/quantumai-arena/issues";
   // What the public download holds today. When the next release is out, set this to null:
   // the "Next beta" tags and the sentence about today's download go away by themselves.
-  var OUT = null;
+  var OUT = { tag: "v0.1.4-beta", fighters: 34, stages: 26, size: "about 1.1 GB" };
   // The public release. On a new one, change this and the ?v= of this file in index.html,
   // so browsers fetch the new page instead of the copy they kept.
   var NOW = { tag: "v0.1.5-beta", date: "January 1, 2027" };
@@ -185,15 +185,15 @@
     '<div class="ab-hero">' +
       '<div class="ab-badge"><i></i>' + (OUT ? 'Public beta' : NOW.tag + ' is out') + ' · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
-      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 47 fighters and 35 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Forty-seven fighters, thirty-five HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
-      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">47 fighters</span><span class="ab-chip">35 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
+      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it from ' + OUT.fighters + ' fighters to 47 and from ' + OUT.stages + ' HD painted stages to 35, with a new story and a new look.' : 'Our 2D fighting game. Forty-seven fighters, thirty-five HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
+      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span>' + (OUT ? '<span class="ab-chip">' + OUT.fighters + ' fighters today, 47 next</span><span class="ab-chip">' + OUT.stages + ' stages today, 35 next</span>' : '<span class="ab-chip">47 fighters</span><span class="ab-chip">35 stages + 11 Brawl</span>') + '<span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
       '<div class="ab-shot"><img src="/arena/hero.jpg" alt="QuantumAI Arena title screen: the game logo over a neon-lit rainy street" loading="lazy"></div>' +
-      '<p class="ab-cap">The title screen of the current beta.</p>' +
+      '<p class="ab-cap">The title screen of the ' + (OUT ? 'next' : 'current') + ' beta.</p>' +
     '</div>' +
     '<div class="ab-grid">' +
       '<div class="ab-card"><h3>Download the beta</h3>' +
         '<p>Builds come straight from our GitHub releases page, so this button always points at the newest beta.' + (OUT ? ' Today that is ' + OUT.tag + ', with ' + OUT.fighters + ' fighters and ' + OUT.stages + ' stages. Everything marked <b class="ab-nb1">Next beta</b> arrives with the next one.' : '') + '</p>' +
-        '<div class="ab-tags"><span class="ab-tag">' + (OUT ? 'Latest beta' : NOW.tag + ' · ' + NOW.date) + '</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1.3 GB</span></div>' +
+        '<div class="ab-tags"><span class="ab-tag">' + (OUT ? OUT.tag : NOW.tag + ' · ' + NOW.date) + '</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">' + (OUT ? OUT.size : 'about 1.3 GB') + '</span></div>' +
         '<div class="ab-age"><img src="/arena/badge-17.webp" alt="17+ Mature badge" width="480" height="451"><div><b>Recommended for ages 17 and up</b><span>Violence, blood, demonic and occult themes, suggestive themes.</span></div></div>' +
         '<a class="ab-btn" href="' + REL + '" target="_blank" rel="noopener">⬇&nbsp; Download for Windows</a>' +
         '<div class="ab-row"><a class="ab-ghost" href="' + ISS + '" target="_blank" rel="noopener">Report a bug</a><a class="ab-ghost" href="' + REL + '" target="_blank" rel="noopener">Release notes</a></div>' +
@@ -210,7 +210,7 @@
         '<p class="ab-small">Recommended specs are for the 4-player Brawl Room. 1-on-1 fights run on the minimum.</p>' +
       '</div>' +
     '</div>' +
-    strip("See it in action", "pictures", shots) +
+    strip(OUT ? "See the next beta in action" : "See it in action", "pictures", shots) +
     strip("47 fighters", "fighters", fighters) +
     strip("35 painted stages", "stages", stages) +
     '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in ' + NOW.tag) + '</h3></div>' +
