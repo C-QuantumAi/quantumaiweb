@@ -5,10 +5,11 @@
   var ISS = "https://github.com/C-QuantumAi/quantumai-arena/issues";
   // What the public download holds today. When the next release is out, set this to null:
   // the "Next beta" tags and the sentence about today's download go away by themselves.
-  var OUT = { tag: "v0.1.4-beta", fighters: 34, stages: 26, size: "about 1.1 GB" };
+  // e.g. { tag: "v0.1.4-beta", fighters: 34, stages: 26, size: "about 1.1 GB" }
+  var OUT = null;
   // The public release. On a new one, change this and the ?v= of this file in index.html,
   // so browsers fetch the new page instead of the copy they kept.
-  var NOW = { tag: "v0.1.5-beta", date: "January 1, 2027" };
+  var NOW = { tag: "v0.1.5-beta", date: "January 2, 2027" };
   // [image, name, 1 = new in this beta, home stage, one of the fighter's win lines]
   var FIGHTERS = [
     ["rossella", "Rossella", 1, "mempool", "I did say no weapons on the dance floor. I meant yours."],
