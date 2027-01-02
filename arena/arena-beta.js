@@ -11,6 +11,8 @@
   var NOW = { tag: "v0.1.5-beta", date: "January 1, 2027" };
   // [image, name, 1 = new in this beta, home stage, one of the fighter's win lines]
   var FIGHTERS = [
+    ["rossella", "Rossella", 1, "mempool", "I did say no weapons on the dance floor. I meant yours."],
+    ["delilah", "Delilah", 1, "prayer", "You could have just told me. It would have hurt less."],
     ["solomon", "King Solomon", 1, "palace", "Two women, one baby, one sword. You were an easier case."],
     ["ashmedai", "Ashmedai", 1, "palace", "Solomon is out begging. I am the one in his chair."],
     ["shaul", "King Shaul", 1, "shaul", "I went out looking for donkeys. I came back with a kingdom."],
@@ -46,7 +48,7 @@
     ["metatron", "Metatron", 0, "ayinsoph", "Every line meets. Every angle closes."],
     ["israel", "Israel", 0, "rooftop", "Get up. I'll wait."],
     ["stuntz", "Super Stuntz", 0, "mempool", "No doubles. No retakes."],
-    ["rossella", "Rossella", 0, "genesis", "The ruins taught me better."],
+    ["shoshana", "Shoshana", 0, "genesis", "The ruins taught me better."],
     ["angel", "Angel of Death", 0, "sodom", "Your time was never yours."],
     ["satan", "The Satan", 0, "vault", "Do come back. There is always room."],
     ["sitra", "The Sitra Achra", 0, "sodom", "Every light casts me."],
@@ -58,10 +60,13 @@
     ["volt", "Volt", 0, "mempool", "Fast hands, no fees."]
   ];
   // [image, name, 1 = new in this beta]
-  var STAGES = [["palace", "King Solomon's Palace", 1], ["shaul", "King Shaul's Throne", 1], ["revolt", "Maccabean Revolt", 1], ["agag", "Agag's Defeat", 1], ["den", "Samson's Den", 1], ["bethel", "The Temple and The Calf", 1], ["cush", "Land of Cush", 1], ["gath", "Land of Gath", 1], ["sheba", "Land of Sheba"], ["endtimes", "End of Times"], ["throne", "Samael's Throne"], ["apocalypse", "Apocalypse Now"], ["frozen", "Frozen in Time"], ["sands", "Sands of Time"], ["ark", "Noah's Ark"], ["cain", "The Land of Cain"], ["lilith", "Lilith's Lair"], ["redsea", "Splitting The Red Sea"], ["ayinsoph", "Ayin Soph"], ["jericho", "The Walls of Jericho"], ["sodom", "Sodom & Gomorrah"], ["coliseum", "Roman Coliseum"], ["egypt", "Sands of Egypt"], ["babylon", "Tower of Babylon"], ["sinai", "Mount Sinai"], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["mempool", "Mempool Station"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
+  var STAGES = [["prayer", "Samson's Last Prayer", 1], ["mempool", "Mempool Station", 1], ["palace", "King Solomon's Palace", 1], ["shaul", "King Shaul's Throne", 1], ["revolt", "Maccabean Revolt", 1], ["agag", "Agag's Defeat", 1], ["den", "Samson's Den", 1], ["bethel", "The Temple and The Calf", 1], ["cush", "Land of Cush", 1], ["gath", "Land of Gath", 1], ["sheba", "Land of Sheba"], ["endtimes", "End of Times"], ["throne", "Samael's Throne"], ["apocalypse", "Apocalypse Now"], ["frozen", "Frozen in Time"], ["sands", "Sands of Time"], ["ark", "Noah's Ark"], ["cain", "The Land of Cain"], ["lilith", "Lilith's Lair"], ["redsea", "Splitting The Red Sea"], ["ayinsoph", "Ayin Soph"], ["jericho", "The Walls of Jericho"], ["sodom", "Sodom & Gomorrah"], ["coliseum", "Roman Coliseum"], ["egypt", "Sands of Egypt"], ["babylon", "Tower of Babylon"], ["sinai", "Mount Sinai"], ["eden", "Garden of Eden"], ["heaven", "Heaven's Gates"], ["desert", "Desert Storm"], ["third-heights", "The Temple"], ["vault", "Gates of Gehenna"], ["genesis", "Genesis Eruption"], ["ledger", "On the Ledger"], ["rooftop", "Event Horizon"]];
   // [image, caption]: pictures taken in the running game
   var SHOTS = [
     ["final", "The last battle, three against three: Yosef, King David and Moses in Ayin Soph"],
+    ["rossella", "Rossella fires at Delilah on the platform of Mempool Station, in her gold Divine Edition"],
+    ["delilah", "Delilah cuts Samson's hair, and takes his power with it"],
+    ["home", "The last picture of the story: Yosef walks home with his family"],
     ["lot", "Lot lets a stone of salt fly at the Angel of Death, Sodom burning behind them"],
     ["story", "Every chapter of the story names the place it is written"],
     ["lead", "Before the last battle you choose whom you lead"],
@@ -74,20 +79,22 @@
     ["sodom", "The Angel of Death and The Sitra Achra at Sodom & Gomorrah"],
     ["shemyaza", "Shemyaza strikes Nephilim in the city Frozen in Time"],
     ["archangels", "Michael and Uriel: bars and names now stay in front of the wings"],
-    ["select", "All 45 fighters on the select screen"],
+    ["select", "All 47 fighters on the select screen"],
     ["brawl", "The Brawl Room, for up to four players"],
     ["winline", "Every winner has their own last word"]
   ];
   var NEWS = [
     ["A new look", "Every menu and selection screen is redrawn: metal hexagons on the title screen, name plates for both players, glowing cards in the Brawl Room, an icon for every setting, and the right keys and buttons at the foot of each screen."],
-    ["A new story", "A city in the far future asks its machine one question too many, and the Sitra Achra answers. 35 chapters run from the Garden of Eden to the End of Times. The Torah chapters follow the Torah, the Tanakh, the Talmud and the Zohar, and every card names its source."],
+    ["A new story", "A city in the far future asks its machine one question too many, and the Sitra Achra answers. 37 chapters run from the Garden of Eden to the End of Times, and on into the world to come. The Torah chapters follow the Torah, the Tanakh, the Talmud and the Zohar, and every card names its source."],
     ["Three against three", "The last battle is in Ayin Soph: Yosef, King David and Moses against Samael, the Sitra Achra and the Angel of Death, all six on the screen at once. You choose whom you lead."],
-    ["Eleven new fighters", "King Solomon and Ashmedai, King Shaul and King Agag, Yehuda Maccabee and King Antiochus, Samson, King Jeroboam, the King of Cush, King Achish of Gath, and Lot."],
-    ["Eight new stages", "From Solomon's throne with its twelve lions to the hills of the Maccabean Revolt, with war elephants on the road."],
+    ["A real ending", "Death itself is gone, the world to come begins, all nations become one, and Yosef walks into the sunlight with Rossella, Shoshana and their baby son."],
+    ["Thirteen new fighters", "Rossella with two curved blades and a pistol, Delilah, King Solomon and Ashmedai, King Shaul and King Agag, Yehuda Maccabee and King Antiochus, Samson, King Jeroboam, the King of Cush, King Achish of Gath, and Lot."],
+    ["Rossella is now Shoshana", "The knife fighter keeps her moves, her looks and her stage under a new name. What you unlocked for her stays unlocked."],
+    ["Nine new stages", "From Solomon's throne with its twelve lions to the hills of the Maccabean Revolt, with war elephants on the road. Mempool Station has a new picture too."],
     ["It sees your controls", "The first start shows a picture of your keyboard and controllers and what every key does, then offers a short tutorial. You can skip it."],
     ["Two players, no setup", "Everybody gets a controller or a part of the keyboard by itself, and the game says who has what. It works on a laptop without a number pad too, and on French and German keyboards. Tab swaps."],
     ["Cleaner hits", "New hit flashes and energy balls for every fighter. The square flashes are gone."],
-    ["A last word for everyone", "225 win lines, five for each fighter, and no two fighters share one."]
+    ["A last word for everyone", "235 win lines, five for each fighter, and no two fighters share one."]
   ];
   var css = [
     "#arena-beta{margin:0 0 3.5rem;color:var(--white,#F5F9FF)}",
@@ -178,15 +185,15 @@
     '<div class="ab-hero">' +
       '<div class="ab-badge"><i></i>' + (OUT ? 'Public beta' : NOW.tag + ' is out') + ' · Free</div>' +
       '<h2 class="ab-title">QuantumAI Arena</h2>' +
-      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 45 fighters and 34 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Forty-five fighters, thirty-four HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
-      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">45 fighters</span><span class="ab-chip">34 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
+      '<p class="ab-sub">' + (OUT ? 'Our 2D fighting game keeps growing: the next beta takes it to 47 fighters and 35 HD painted stages, plus a four-player Brawl Room.' : 'Our 2D fighting game. Forty-seven fighters, thirty-five HD painted stages and a four-player Brawl Room.') + ' Free to play, works offline, plays best with a controller.</p>' +
+      '<div class="ab-chips"><span class="ab-chip ab-chip17"><img src="/arena/badge-17-small.webp" alt="17+" width="32" height="28">Mature</span><span class="ab-chip">Windows 10/11 · 64-bit</span><span class="ab-chip">47 fighters</span><span class="ab-chip">35 stages + 11 Brawl</span><span class="ab-chip">PlayStation · Xbox · keyboard</span><span class="ab-chip">Free</span></div>' +
       '<div class="ab-shot"><img src="/arena/hero.jpg" alt="QuantumAI Arena title screen: the game logo over a neon-lit rainy street" loading="lazy"></div>' +
       '<p class="ab-cap">The title screen of the current beta.</p>' +
     '</div>' +
     '<div class="ab-grid">' +
       '<div class="ab-card"><h3>Download the beta</h3>' +
         '<p>Builds come straight from our GitHub releases page, so this button always points at the newest beta.' + (OUT ? ' Today that is ' + OUT.tag + ', with ' + OUT.fighters + ' fighters and ' + OUT.stages + ' stages. Everything marked <b class="ab-nb1">Next beta</b> arrives with the next one.' : '') + '</p>' +
-        '<div class="ab-tags"><span class="ab-tag">' + (OUT ? 'Latest beta' : NOW.tag + ' · ' + NOW.date) + '</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1.1 GB</span></div>' +
+        '<div class="ab-tags"><span class="ab-tag">' + (OUT ? 'Latest beta' : NOW.tag + ' · ' + NOW.date) + '</span><span class="ab-tag">Windows 64-bit</span><span class="ab-tag">about 1.3 GB</span></div>' +
         '<div class="ab-age"><img src="/arena/badge-17.webp" alt="17+ Mature badge" width="480" height="451"><div><b>Recommended for ages 17 and up</b><span>Violence, blood, demonic and occult themes, suggestive themes.</span></div></div>' +
         '<a class="ab-btn" href="' + REL + '" target="_blank" rel="noopener">⬇&nbsp; Download for Windows</a>' +
         '<div class="ab-row"><a class="ab-ghost" href="' + ISS + '" target="_blank" rel="noopener">Report a bug</a><a class="ab-ghost" href="' + REL + '" target="_blank" rel="noopener">Release notes</a></div>' +
@@ -204,8 +211,8 @@
       '</div>' +
     '</div>' +
     strip("See it in action", "pictures", shots) +
-    strip("45 fighters", "fighters", fighters) +
-    strip("34 painted stages", "stages", stages) +
+    strip("47 fighters", "fighters", fighters) +
+    strip("35 painted stages", "stages", stages) +
     '<div class="ab-sh ab-nh"><h3>' + (OUT ? 'New in the next beta' : 'New in ' + NOW.tag) + '</h3></div>' +
     '<div class="ab-safe ab-news">' + news + '</div>' +
     '<div class="ab-safe">' +
